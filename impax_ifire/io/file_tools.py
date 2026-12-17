@@ -692,7 +692,7 @@ def break_ttag_jumps(p: dict, stepmax: int = 30000):
     return [{k: v.copy()[s:e] for k, v in p.items()} for s, e in zip(starts, ends)]
 
 
-def read_file(data_filename, slice_ttag: bool = True):
+def read_file(data_filename, slice_ttag: bool = True, save_path=l0_depot):
     """
     Read a raw telemetry file and create CDF L0 file(s) from it.
 
@@ -739,7 +739,7 @@ def read_file(data_filename, slice_ttag: bool = True):
                     ndc,
                     support,
                     data_filename,
-                    save_dir=l0_depot,
+                    save_dir=save_path,
                 )
             except CDFError:
                 print(f"duplicate CDF for time {np.min(ts['time']).gps}")
@@ -756,7 +756,7 @@ def read_file(data_filename, slice_ttag: bool = True):
             ndc,
             support,
             data_filename,
-            save_dir=l0_depot,
+            save_dir=save_path,
         )
 
         outfiles.append(cdf)
@@ -765,4 +765,7 @@ def read_file(data_filename, slice_ttag: bool = True):
 
 
 if __name__ == "__main__":
-    path_cdf = read_file(sys.argv[1])
+    if len(sys.argv) == 3:
+        path_cdf = read_file(sys.argv[1], save_path=sys.argv[2])
+    else:
+        path_cdf = read_file(sys.argv[1])
