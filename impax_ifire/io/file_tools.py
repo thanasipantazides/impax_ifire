@@ -207,7 +207,7 @@ def bins(k: int, buff: bytes, pflags: int, nbin: int):
     bins_ch1 = np.full(
         FireParams.TOTAL_BINS.value, FireParams.FILLVAL.value, dtype=np.uint16
     )
-    bins_ch2 = bins_ch1
+    bins_ch2 = np.copy(bins_ch1)
 
     bound_ch1 = 24 + nbytes
     bound_ch2 = 24 + 2 * nbytes if enach1 else bound_ch1
